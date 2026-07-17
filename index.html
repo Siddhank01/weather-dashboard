@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div id="loaderOverlay" class="loader-overlay hidden">
+    <div class="loader">
+        <div></div>
+        <div></div>
+        <div></div>
+        <p>Loading latest weather...</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="dashboard-header">
+        <div>
+            <h1 class="page-title"><i class="fa-solid fa-weather-station"></i> National Weather Bulletin</h1>
+            <p class="page-copy">Search any city to view the latest weather conditions, 5-day outlook, and travel-ready guidance.</p>
+            <div class="advisory-banner">
+                <strong>Latest Advisory:</strong>
+                <span>Clear conditions expected across most regions. Monitor local updates for isolated thunderstorms.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-card">
+        <div class="search-bar">
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search for a city..."
+                >
+
+                <button id="searchBtn" type="button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <div class="action-group">
+                <button id="locationBtn" type="button" class="location-btn">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    Use my location
+                </button>
+
+                <label class="unit-toggle" for="unitSelect">
+                    <span>Units</span>
+                    <select id="unitSelect">
+                        <option value="metric">°C / km/h</option>
+                        <option value="imperial">°F / mph</option>
+                    </select>
+                </label>
+            </div>
+        </div>
+
+        <p id="errorMessage" class="error-message" aria-live="polite"></p>
+
+        <div class="history-panel">
+            <div class="history-header">
+                <h4>Recent searches</h4>
+                <button id="clearHistoryBtn" class="clear-history-btn" type="button">Clear all</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <div class="hero-grid">
+        <div class="weather-card">
+            <h2 id="cityName">Enter a city</h2>
+
+            <div class="status-panels">
+                <div class="status-card">
+                    <span>Local time</span>
+                    <strong id="localTime">--:--</strong>
+                </div>
+                <div class="status-card">
+                    <span>Condition</span>
+                    <strong id="shortCondition">--</strong>
+                </div>
+                <div class="status-card">
+                    <span>Feels like</span>
+                    <strong id="feelsLike">--</strong>
+                </div>
+            </div>
+
+            <div class="insight-panel">
+                <div class="insight-card">
+                    <span>Sunrise</span>
+                    <strong id="sunriseTime">--</strong>
+                </div>
+                <div class="insight-card">
+                    <span>Sunset</span>
+                    <strong id="sunsetTime">--</strong>
+                </div>
+                <div class="insight-card">
+                    <span>Visibility</span>
+                    <strong id="visibility">--</strong>
+                </div>
+                <div class="insight-card">
+                    <span>Pressure</span>
+                    <strong id="pressure">--</strong>
+                </div>
+            </div>
+
+            <div class="icon" id="weatherIcon">
+                ☀️
+            </div>
+
+            <h1 id="temperature">--</h1>
+            <p id="altTemperature" class="temperature-secondary">--</p>
+
+            <h3 id="condition">--</h3>
+
+            <div class="details">
+                <div>
+                    💧
+                    <p>Humidity</p>
+                    <span id="humidity">--</span>
+                </div>
+                <div>
+                    🌬️
+                    <p>Wind</p>
+                    <span id="wind">--</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="packing-card">
+            <h3>Packing Suggestions</h3>
+            <p id="packingCondition" class="packing-status">Weather condition: --</p>
+            <ul id="packingList" class="packing-list"></ul>
+        </div>
+    </div>
+
+    <div class="forecast-panel">
+        <div class="forecast-header">
+            <h3>5-Day Outlook</h3>
+        </div>
+
+        <div class="hourly-strip" id="hourlyStrip"></div>
+
+        <div class="forecast">
+
+            <div class="forecast-card">
+                <h3 id="forecastDay0">Day 1</h3>
+                <div class="forecast-icon" id="forecastIcon0">☀️</div>
+                <p id="forecastTemp0">--</p>
+            </div>
+
+            <div class="forecast-card">
+                <h3 id="forecastDay1">Day 2</h3>
+                <div class="forecast-icon" id="forecastIcon1">☀️</div>
+                <p id="forecastTemp1">--</p>
+            </div>
+
+            <div class="forecast-card">
+                <h3 id="forecastDay2">Day 3</h3>
+                <div class="forecast-icon" id="forecastIcon2">☀️</div>
+                <p id="forecastTemp2">--</p>
+            </div>
+
+            <div class="forecast-card">
+                <h3 id="forecastDay3">Day 4</h3>
+                <div class="forecast-icon" id="forecastIcon3">☀️</div>
+                <p id="forecastTemp3">--</p>
+            </div>
+
+            <div class="forecast-card">
+                <h3 id="forecastDay4">Day 5</h3>
+                <div class="forecast-icon" id="forecastIcon4">☀️</div>
+                <p id="forecastTemp4">--</p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
